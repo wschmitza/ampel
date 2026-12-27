@@ -4,6 +4,8 @@
   "main": "src/index.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
+  // Alte Versionen behalten ihre alten Schlüssel und dürfen nicht erreichbar sein.
+  "preview_urls": false,
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
