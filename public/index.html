@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1c2a22">
+  <title>Ampel</title>
+  <meta name="description" content="Drei Knöpfe, eine Nachricht nach Hause.">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/192.png">
+  <link rel="apple-touch-icon" href="/icons/192.png">
+  <link rel="preload" href="/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <main id="signal" class="signal" hidden>
+    <h1 class="visually-hidden">Ampel</h1>
+    <div class="lamps">
+      <button class="lamp" type="button" data-signal="gruen" aria-describedby="hint">
+        <span class="lamp-text">Alles gut</span>
+      </button>
+      <button class="lamp" type="button" data-signal="gelb" aria-describedby="hint">
+        <span class="lamp-text">Ruf mich an</span>
+      </button>
+      <button class="lamp" type="button" data-signal="rot" aria-describedby="hint">
+        <span class="lamp-text">Hol mich ab<small>mit Standort</small></span>
+      </button>
+    </div>
+    <footer class="foot">
+      <p id="status" class="status" role="status">Zum Senden kurz halten</p>
+      <div class="foot-links">
+        <button id="retry" class="link" type="button" hidden>Erneut senden</button>
+        <a class="link" href="tel:112">Notruf 112</a>
+      </div>
+    </footer>
+    <span id="hint" hidden>Zum Senden kurz halten</span>
+  </main>
+
+  <main id="welcome" class="sheet" hidden>
+    <h1>Noch zwei Schritte</h1>
+    <section>
+      <h2>Standort erlauben</h2>
+      <p>Nur wenn du Rot hältst, geht dein Standort raus. Bei Grün und Gelb nie, und gespeichert wird nichts.</p>
+      <button id="allow-location" class="action" type="button">Standort erlauben</button>
+      <p id="location-result" role="status"></p>
+    </section>
+    <section>
+      <h2>Auf den Startbildschirm</h2>
+      <p id="install-help">Öffne das Menü deines Browsers und wähle „Zum Startbildschirm hinzufügen“.</p>
+      <button id="install" class="action" type="button" hidden>App installieren</button>
+    </section>
+    <button id="start" class="link" type="button">Zur Ampel</button>
+  </main>
+
+  <main id="locked" class="sheet" hidden>
+    <h1>Hier fehlt dein Link</h1>
+    <p>Öffne den persönlichen Link, den du bekommen hast. Danach funktioniert die Ampel auf diesem Handy.</p>
+  </main>
+
+  <noscript><p class="sheet">Die Ampel braucht JavaScript. Schalte es im Browser ein.</p></noscript>
+</body>
+</html>

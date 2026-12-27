@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ampel",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  // Bewusst sparsam: Es werden nur eigene Fehlermeldungen protokolliert.
+  // Keine Aufruf-Protokolle (IP-Adresse, ungefährer Ort) und keine Traces,
+  // denn die Telegram-Adresse in einem Trace enthielte den Bot-Schlüssel.
+  "observability": {
+    "enabled": true,
+    "logs": { "enabled": true, "invocation_logs": false },
+    "traces": { "enabled": false }
+  }
+}

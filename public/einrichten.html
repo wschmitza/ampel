@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1c2a22">
+  <title>Ampel einrichten</title>
+  <link rel="icon" href="/icons/192.png">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/einrichten.js" type="module"></script>
+</head>
+<body>
+  <main class="sheet">
+    <h1>Ampel einrichten</h1>
+    <section>
+      <h2>Familienschlüssel</h2>
+      <p>Nur wer ihn hat, kann Nachrichten senden. Trag ihn in Cloudflare als <strong>FAMILY_KEY</strong> ein.</p>
+      <label>Schlüssel <input id="key" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+      <button id="check" class="action" type="button">Prüfen</button>
+      <button id="generate" class="link" type="button">Neuen Schlüssel erzeugen</button>
+      <p id="result" role="status"></p>
+    </section>
+    <section id="chats" hidden>
+      <h2>Wohin soll der Bot schreiben?</h2>
+      <p id="chats-help"></p>
+      <ul id="chat-list" class="plain"></ul>
+    </section>
+    <section id="ready" hidden>
+      <h2>Alles bereit</h2>
+      <button id="test" class="action" type="button">Testnachricht senden</button>
+      <p id="test-result" role="status"></p>
+      <p>Diesen Link öffnet dein Kind einmal auf seinem Handy. Gib ihn sonst niemandem.</p>
+      <p id="link" class="value"></p>
+      <button id="share" class="link" type="button">Link kopieren</button>
+    </section>
+  </main>
+</body>
+</html>
